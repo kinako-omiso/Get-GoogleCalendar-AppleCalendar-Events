@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # フロントエンド（React / Vite）
+  frontend:
+    build: ./frontend
+    container_name: calendar-frontend
+    ports:
+      - "3000:5173" # ホストの3000番とコンテナの5173番を繋ぐ
+    volumes:
+      - ./frontend:/app # コードの変更を即座に反映させる設定
+    command: npm run dev -- --host 0.0.0.0
+
+  # バックエンド（Go / Echo）
+  backend:
+    build: ./backend
+    container_name: calendar-backend
+    ports:
+      - "8080:8080" # ホストの8080番とコンテナの8080番を繋ぐ
+    volumes:
+      - ./backend:/app # コードの変更を即座に反映させる設定
+    # 開発中は変更を検知して自動リロードしてくれるツール（air）を使うのが便利です
+    command: air
